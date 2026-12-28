@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/DesktopWidgets.Api/DesktopWidgets.Api.csproj" />
+    <Compile Include="../../src/DesktopWidgets/Core/*.cs" Link="Core/%(Filename)%(Extension)" />
+    <Compile Include="../../src/DesktopWidgets/PluginFactory.cs" Link="PluginFactory.cs" />
+    <Compile Include="../../src/DesktopWidgets/Services/LocalData.cs" Link="Services/LocalData.cs" />
+    <Compile Include="../../src/DesktopWidgets/Services/Network.cs" Link="Services/Network.cs" />
+    <Reference Include="System.Runtime.Serialization" Condition="'$(TargetFramework)' == 'net48'" />
+    <Reference Include="System.Net.Http" Condition="'$(TargetFramework)' == 'net48'" />
+  </ItemGroup>
+</Project>

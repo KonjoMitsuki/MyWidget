@@ -1,0 +1,46 @@
+name: Desktop Widgets for Windows
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build .NET Framework 4.8 projects
+        run: dotnet build DesktopWidgets.sln --configuration Release --nologo
+      - name: Build additional widget projects
+        shell: pwsh
+        run: |
+          foreach ($project in Get-ChildItem -Path 'src/Widgets/*/*.csproj' -File) {
+            if ($project.Directory.Name -eq 'Sample') { continue }
+            dotnet build $project.FullName --configuration Release --nologo
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Test layout, JSON, packages and services
+        run: .\tests\CoreTests\bin\Release\net48\CoreTests.exe .\src\Widgets\Sample\bin\Release\net48
+      - name: Test WPF and plugin lifecycle
+        run: .\tests\WindowsTests\bin\Release\net48\WindowsTests.exe --ci .\src\Widgets\Sample\bin\Release\net48
+      - name: Check size and package the portable app
+        run: python tools/package.py
+      - uses: actions/upload-artifact@v7
+        with:
+          path: dist/DesktopWidgets-win-x64.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Widgets-only
+          path: dist/Widgets-only/
+          if-no-files-found: error
+          retention-days: 7

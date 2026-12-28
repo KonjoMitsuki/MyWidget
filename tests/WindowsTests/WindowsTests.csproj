@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ApplicationManifest>../../src/DesktopWidgets/app.manifest</ApplicationManifest>
+    <AppConfig>../../src/DesktopWidgets/App.config</AppConfig>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/DesktopWidgets/DesktopWidgets.csproj" />
+    <ProjectReference Include="../../src/DesktopWidgets.Api/DesktopWidgets.Api.csproj" />
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+</Project>

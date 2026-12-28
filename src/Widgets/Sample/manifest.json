@@ -1,0 +1,10 @@
+{
+  "id": "sample",
+  "name": "動作サンプル",
+  "apiVersion": 1,
+  "assembly": "Sample.dll",
+  "entryType": "DesktopWidgets.Sample.SampleWidget",
+  "width": 312,
+  "height": 184,
+  "refreshSeconds": 0
+}
